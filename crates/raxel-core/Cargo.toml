@@ -1,0 +1,27 @@
+[package]
+name = "raxel-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["rar"]
+# RAR extraction via the pure-Rust `rarust` (rar-parser/).
+rar = ["dep:rarust"]
+
+[dependencies]
+raxel-vfs = { path = "../raxel-vfs" }
+log = "0.4"
+crossbeam-channel = "0.5"
+zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64", "bzip2", "lzma", "xz", "aes-crypto", "chrono"] }
+tar = { version = "0.4", default-features = false }
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+lzma-rs = "0.3"
+bzip2 = "0.6"
+rarust = { path = "../../rar-parser", optional = true }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[dev-dependencies]
+tempfile = "3"
+filetime = "0.2"

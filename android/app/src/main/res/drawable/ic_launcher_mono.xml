@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Themed icon: folder silhouette with the document cut out of the back. -->
+    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+        android:pathData="M33,34 L45,34 Q47,34 48.4,35.4 L51.6,38.6 Q53,40 55,40 L75,40 Q78,40 78,43 L78,50 L30,50 L30,37 Q30,34 33,34 Z" />
+    <path android:fillColor="#FF000000"
+        android:pathData="M29.5,53 L78.5,53 Q82,53 81.6,56.5 L79.4,73 Q79,76 76,76 L32,76 Q29,76 28.6,73 L26.4,56.5 Q26,53 29.5,53 Z" />
+</vector>

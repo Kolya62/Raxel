@@ -1,0 +1,29 @@
+[package]
+name = "raxel-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+raxel-vfs = { path = "../raxel-vfs" }
+log = "0.4"
+suppaftp = { version = "12", default-features = false, features = ["rustls-ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "1"
+ureq = "3"
+quick-xml = "0.42"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+percent-encoding = "2"
+russh = { version = "0.64", default-features = false, features = ["ring", "rsa", "flate2"] }
+russh-sftp = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+md4 = "0.11"
+md-5 = "0.11"
+hmac = "0.13"
+sha2 = "0.11"
+aes = "0.9"
+cmac = "0.8"
+getrandom = "0.3"

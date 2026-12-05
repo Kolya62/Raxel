@@ -1,0 +1,12 @@
+[package]
+name = "raxel-media"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+log = "0.4"
+symphonia = { version = "0.6", default-features = false, features = ["mp3", "aac", "isomp4", "flac", "ogg", "vorbis", "wav", "pcm", "alac", "mkv", "adpcm", "aiff", "id3v1", "id3v2", "opt-simd"] }
+cpal = "0.18"
+crossbeam-channel = "0.5"

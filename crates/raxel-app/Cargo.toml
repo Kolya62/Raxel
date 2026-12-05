@@ -1,0 +1,48 @@
+[package]
+name = "raxel-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "raxel"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "raxel-desktop"
+path = "src/bin/desktop.rs"
+required-features = ["desktop"]
+
+[features]
+desktop = ["eframe/x11", "eframe/wayland"]
+
+[dependencies]
+raxel-vfs = { path = "../raxel-vfs" }
+raxel-core = { path = "../raxel-core" }
+raxel-media = { path = "../raxel-media" }
+raxel-net = { path = "../raxel-net" }
+raxel-ftpd = { path = "../raxel-ftpd" }
+eframe = { version = "0.36", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.36"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+crossbeam-channel = "0.5"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "qoi"] }
+lru = "0.18"
+encoding_rs = "0.8"
+
+[target.'cfg(all(unix, not(any(target_os = "android", target_os = "macos", target_os = "ios"))))'.dependencies]
+eframe = { version = "0.36", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+env_logger = { version = "0.11", default-features = false }
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.36", default-features = false, features = ["glow", "default_fonts", "android-game-activity"] }
+winit = { version = "0.30", default-features = false, features = ["android-game-activity"] }
+jni = "0.21"
+ndk-context = "0.1"

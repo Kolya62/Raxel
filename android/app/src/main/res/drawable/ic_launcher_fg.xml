@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Open folder with a document; stays inside the 66dp safe zone. -->
+    <path android:pathData="M33,34 L45,34 Q47,34 48.4,35.4 L51.6,38.6 Q53,40 55,40 L75,40 Q78,40 78,43 L78,70 L30,70 L30,37 Q30,34 33,34 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="34" android:endX="0" android:endY="70">
+                <item android:offset="0" android:color="#FFF7A928" />
+                <item android:offset="1" android:color="#FFE08A12" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <group android:rotation="-8" android:pivotX="54" android:pivotY="54">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M39,38 L63,38 L70,45 L70,66 L39,66 Z" />
+        <path android:fillColor="#FFD6E2FF" android:pathData="M63,38 L63,45 L70,45 Z" />
+        <path android:fillColor="#FF4C7DFF" android:pathData="M43,47 L58,47 L58,49.5 L43,49.5 Z M43,52.5 L65,52.5 L65,55 L43,55 Z" />
+    </group>
+    <path android:pathData="M29.5,53 L78.5,53 Q82,53 81.6,56.5 L79.4,73 Q79,76 76,76 L32,76 Q29,76 28.6,73 L26.4,56.5 Q26,53 29.5,53 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="53" android:endX="0" android:endY="76">
+                <item android:offset="0" android:color="#FFFFD966" />
+                <item android:offset="1" android:color="#FFFFB72E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#59FFFFFF"
+        android:pathData="M29.5,53 L78.5,53 Q82,53 81.6,56.5 L81.5,57 L26.5,57 L26.4,56.5 Q26,53 29.5,53 Z" />
+</vector>

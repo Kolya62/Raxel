@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "rar-parser"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+# Unwinding is required: the RAR parser reports errors by unwinding (RarExit).
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# Optimized but quick-to-build profile for debug APKs (the UI is too slow at opt-level 0).
+[profile.android-dev]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4C7DFF"/><stop offset="1" stop-color="#2335B8"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7A928"/><stop offset="1" stop-color="#E08A12"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD966"/><stop offset="1" stop-color="#FFB72E"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#bg)"/>
+  <path fill="url(#back)" d="M33,34 L45,34 Q47,34 48.4,35.4 L51.6,38.6 Q53,40 55,40 L75,40 Q78,40 78,43 L78,70 L30,70 L30,37 Q30,34 33,34 Z"/>
+  <g transform="rotate(-8 54 54)">
+    <path fill="#FFFFFF" d="M39,38 L63,38 L70,45 L70,66 L39,66 Z"/>
+    <path fill="#D6E2FF" d="M63,38 L63,45 L70,45 Z"/>
+    <path fill="#4C7DFF" d="M43,47 L58,47 L58,49.5 L43,49.5 Z M43,52.5 L65,52.5 L65,55 L43,55 Z"/>
+  </g>
+  <path fill="#C9740C" fill-opacity="0.45" d="M27,55 L81,55 L80.6,58 L27.4,58 Z"/>
+  <path fill="url(#front)" d="M29.5,53 L78.5,53 Q82,53 81.6,56.5 L79.4,73 Q79,76 76,76 L32,76 Q29,76 28.6,73 L26.4,56.5 Q26,53 29.5,53 Z"/>
+  <path fill="#FFFFFF" fill-opacity="0.35" d="M29.5,53 L78.5,53 Q82,53 81.6,56.5 L81.5,57 L26.5,57 L26.4,56.5 Q26,53 29.5,53 Z"/>
+</svg>

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Raxel" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/raxel_bg</item>
+        <item name="android:statusBarColor">@color/raxel_bar</item>
+        <item name="android:navigationBarColor">@color/raxel_bg</item>
+    </style>
+</resources>
