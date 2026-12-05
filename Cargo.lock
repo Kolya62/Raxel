@@ -3583,7 +3583,7 @@ checksum = "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539"
 
 [[package]]
 name = "raxel-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "crossbeam-channel",
@@ -3608,7 +3608,7 @@ dependencies = [
 
 [[package]]
 name = "raxel-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bzip2",
  "chrono",
@@ -3626,7 +3626,7 @@ dependencies = [
 
 [[package]]
 name = "raxel-ftpd"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "libunftp",
@@ -3638,7 +3638,7 @@ dependencies = [
 
 [[package]]
 name = "raxel-media"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cpal",
  "crossbeam-channel",
@@ -3648,7 +3648,7 @@ dependencies = [
 
 [[package]]
 name = "raxel-net"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes",
  "chrono",
@@ -3675,7 +3675,7 @@ dependencies = [
 
 [[package]]
 name = "raxel-vfs"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "filetime",
  "libc",
