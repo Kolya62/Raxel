@@ -66,7 +66,7 @@ cd android
 
 Gradle runs `cargo ndk` for every ABI before packaging.
 
-Cloud API keys are baked in at build time from environment variables or `android/cloud-keys.properties`. That file is not committed. The variables are `RAXEL_DROPBOX_ID` / `_SECRET`, `RAXEL_GOOGLE_ID`, `RAXEL_YANDEX_ID` / `_SECRET` and `RAXEL_BOX_ID` / `_SECRET`. Without them, users can enter their own keys in the app.
+Cloud API keys are baked in at build time from environment variables or `android/cloud-keys.properties`. That file is not committed. The variables are `RAXEL_DROPBOX_ID` / `_SECRET`, `RAXEL_GOOGLE_ID`, `RAXEL_YANDEX_ID` / `_SECRET` and `RAXEL_BOX_ID` / `_SECRET`. A provider without keys is hidden from the list.
 
 Desktop preview and tests are described in [docs/testing.md](docs/testing.md).
 

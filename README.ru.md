@@ -66,7 +66,7 @@ cd android
 
 Перед упаковкой Gradle запускает `cargo ndk` для каждой архитектуры.
 
-Ключи API облаков встраиваются при сборке. Они берутся из переменных окружения или из файла `android/cloud-keys.properties`, который в репозиторий не попадает. Переменные: `RAXEL_DROPBOX_ID` / `_SECRET`, `RAXEL_GOOGLE_ID`, `RAXEL_YANDEX_ID` / `_SECRET` и `RAXEL_BOX_ID` / `_SECRET`. Если ключей нет, пользователь может ввести свои в приложении.
+Ключи API облаков встраиваются при сборке. Они берутся из переменных окружения или из файла `android/cloud-keys.properties`, который в репозиторий не попадает. Переменные: `RAXEL_DROPBOX_ID` / `_SECRET`, `RAXEL_GOOGLE_ID`, `RAXEL_YANDEX_ID` / `_SECRET` и `RAXEL_BOX_ID` / `_SECRET`. Облако без ключей в списке не показывается.
 
 Предпросмотр на компьютере и тесты описаны в [docs/testing.md](docs/testing.md).
 

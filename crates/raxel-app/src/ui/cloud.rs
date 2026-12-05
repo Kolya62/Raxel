@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-//! Cloud accounts: list, sign-in (OAuth in the browser), API keys.
+//! Cloud accounts: list and sign-in (OAuth in the browser) with built-in API keys.
 
-use std::collections::HashMap;
 use std::path::PathBuf;
 
 use egui::{FontId, Id, Rect, RichText, Sense, Ui, pos2, vec2};
-use raxel_net::cloud::{ApiKeys, CloudAccount, PendingAuth, Provider};
+use raxel_net::cloud::{CloudAccount, PendingAuth, Provider};
 use serde::{Deserialize, Serialize};
 
 use super::icons;
@@ -19,9 +18,6 @@ use crate::platform;
 #[derive(Default, Clone, Serialize, Deserialize)]
 pub struct CloudStore {
     pub accounts: Vec<CloudAccount>,
-    /// Keys entered in the app (override the built-in ones).
-    #[serde(default)]
-    pub keys: HashMap<Provider, ApiKeys>,
 }
 
 fn file() -> PathBuf {
@@ -39,18 +35,7 @@ impl CloudStore {
             .as_array()
             .map(|a| a.iter().filter_map(|x| serde_json::from_value(x.clone()).ok()).collect())
             .unwrap_or_default();
-        let keys = v["keys"]
-            .as_object()
-            .map(|m| {
-                m.iter()
-                    .filter_map(|(k, x)| {
-                        let p = serde_json::from_value(serde_json::Value::String(k.clone())).ok()?;
-                        Some((p, serde_json::from_value(x.clone()).ok()?))
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
-        Self { accounts, keys }
+        Self { accounts }
     }
 
     pub fn save(&self) {
@@ -61,11 +46,6 @@ impl CloudStore {
         if let Ok(b) = serde_json::to_vec_pretty(self) {
             let _ = std::fs::write(p, b);
         }
-    }
-
-    /// Keys for a provider: user-entered first, then built-in.
-    pub fn keys_for(&self, p: Provider) -> Option<ApiKeys> {
-        self.keys.get(&p).filter(|k| !k.client_id.trim().is_empty()).cloned().or_else(|| p.builtin_keys())
     }
 }
 
@@ -83,7 +63,7 @@ pub fn open(core: &mut Core, acc: &CloudAccount) {
 
 /// Begins sign-in for `p`: opens the provider's login page.
 fn start(core: &mut Core, p: Provider) {
-    let Some(keys) = core.clouds.keys_for(p) else { return };
+    let Some(keys) = p.builtin_keys() else { return };
     let redirect = platform::oauth_redirect_uri(p, &keys.client_id);
     let auth = PendingAuth::start(p, keys, redirect);
     platform::open_url(&auth.url);
@@ -106,7 +86,6 @@ pub fn poll_redirect(core: &mut Core) {
 #[derive(Default)]
 pub struct CloudPage {
     choosing: bool,
-    keys_for: Option<(Provider, ApiKeys)>,
     menu_for: Option<u64>,
 }
 
@@ -163,7 +142,6 @@ impl CloudPage {
             }
         });
         self.chooser(ui.ctx(), core);
-        self.keys_editor(ui.ctx(), core);
         self.account_menu(ui.ctx(), core);
     }
 
@@ -180,84 +158,16 @@ impl CloudPage {
                 ui.set_width((ctx.content_rect().width() - 48.0).clamp(240.0, 400.0));
                 ui.label(RichText::new(s().add_cloud).font(theme::medium(18.0)).color(p.text));
                 ui.add_space(8.0);
-                for prov in Provider::ALL {
-                    let has = core.clouds.keys_for(prov).is_some();
-                    let label = if has { prov.label().to_owned() } else { format!("{} — {}", prov.label(), s().no_api_key) };
-                    let r = widgets::menu_row_painted(ui, true, &label, &p, |pt, c| icons::paint_cloud(pt, c, 14.0, prov));
+                for prov in Provider::ALL.into_iter().filter(|p| p.builtin_keys().is_some()) {
+                    let r = widgets::menu_row_painted(ui, true, prov.label(), &p, |pt, c| icons::paint_cloud(pt, c, 14.0, prov));
                     if r.clicked() {
-                        if has {
-                            start(core, prov);
-                        } else {
-                            let keys = core.clouds.keys.get(&prov).cloned().unwrap_or_default();
-                            self.keys_for = Some((prov, keys));
-                        }
+                        start(core, prov);
                         close = true;
                     }
-                }
-                ui.add_space(6.0);
-                ui.label(RichText::new(s().api_keys_hint).small().color(p.text_dim));
-                if widgets::menu_row(ui, Some(icons::SETTINGS), s().api_keys, &p).clicked() {
-                    let prov = Provider::Dropbox;
-                    self.keys_for = Some((prov, core.clouds.keys.get(&prov).cloned().unwrap_or_default()));
-                    close = true;
                 }
             });
         if close || resp.should_close() {
             self.choosing = false;
-        }
-    }
-
-    fn keys_editor(&mut self, ctx: &egui::Context, core: &mut Core) {
-        let Some((mut prov, mut keys)) = self.keys_for.take() else { return };
-        let p = core.p;
-        let mut keep = true;
-        let resp = egui::Modal::new(Id::new("cloud-keys"))
-            .frame(egui::Frame::new().fill(p.surface).corner_radius(18).inner_margin(egui::Margin::same(18)))
-            .backdrop_color(p.scrim)
-            .show(ctx, |ui| {
-                ui.set_width((ctx.content_rect().width() - 40.0).clamp(260.0, 440.0));
-                ui.label(RichText::new(s().api_keys).font(theme::medium(18.0)).color(p.text));
-                ui.add_space(6.0);
-                ui.horizontal_wrapped(|ui| {
-                    for pr in Provider::ALL {
-                        let on = pr == prov;
-                        let text = RichText::new(pr.label()).color(if on { egui::Color32::WHITE } else { p.text });
-                        if ui.add(egui::Button::new(text).fill(if on { p.accent } else { p.divider }).corner_radius(16)).clicked() && !on {
-                            core.clouds.keys.insert(prov, keys.clone());
-                            prov = pr;
-                            keys = core.clouds.keys.get(&pr).cloned().unwrap_or_default();
-                        }
-                    }
-                });
-                ui.add_space(8.0);
-                ui.label(RichText::new("Client ID").small().color(p.text_dim));
-                widgets::text_field(ui, Id::new("cloud-client-id"), &mut keys.client_id, "client_id", &p);
-                if prov.needs_secret() || prov == Provider::YandexDisk || prov == Provider::GoogleDrive {
-                    ui.label(RichText::new(s().client_secret).small().color(p.text_dim));
-                    widgets::password_field(ui, Id::new("cloud-secret"), &mut keys.client_secret, "client_secret", &p);
-                }
-                let redirect = if keys.client_id.is_empty() { prov.mobile_redirect("…") } else { prov.mobile_redirect(&keys.client_id) };
-                ui.add_space(6.0);
-                ui.label(RichText::new(format!("{}: {redirect}", s().redirect_uri)).small().color(p.text_dim));
-                ui.add_space(8.0);
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if widgets::text_button(ui, s().ok, p.accent).clicked() {
-                        keys.client_id = keys.client_id.trim().to_owned();
-                        keys.client_secret = keys.client_secret.trim().to_owned();
-                        core.clouds.keys.insert(prov, keys.clone());
-                        core.clouds.save();
-                        keep = false;
-                    }
-                    if widgets::text_button(ui, s().cancel, p.text_dim).clicked() {
-                        keep = false;
-                    }
-                });
-            });
-        if resp.should_close() {
-            keep = false;
-        }
-        if keep {
-            self.keys_for = Some((prov, keys));
         }
     }
 
